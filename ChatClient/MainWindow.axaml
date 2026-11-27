@@ -1,0 +1,51 @@
+
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:Class="ChatClient.MainWindow"
+        Width="450"
+        Height="420"
+        Title="Вход в чат"
+        WindowStartupLocation="CenterScreen"
+        CanResize="False">
+
+    <Grid Margin="25" RowDefinitions="Auto,Auto,Auto,Auto,Auto,*">
+        <TextBlock Text="Добро пожаловать в чат!"
+                   FontSize="25"
+                   FontWeight="Bold"
+                   HorizontalAlignment="Center"
+                   Margin="0,10,0,25"/>
+
+        <StackPanel Grid.Row="1" Spacing="6">
+            <TextBlock Text="Ваш никнейм"/>
+            <TextBox x:Name="NickBox"
+                     Watermark="Например, User123"/>
+        </StackPanel>
+
+        <StackPanel Grid.Row="2" Spacing="6" Margin="0,15,0,0">
+            <TextBlock Text="IP-адрес сервера"/>
+            <TextBox x:Name="IpBox"
+                     Text="127.0.0.1"/>
+        </StackPanel>
+
+        <StackPanel Grid.Row="3" Spacing="6" Margin="0,15,0,0">
+            <TextBlock Text="Порт"/>
+            <TextBox x:Name="PortBox"
+                     Text="5000"/>
+        </StackPanel>
+
+        <Button x:Name="ConnectButton"
+                Grid.Row="4"
+                Content="Подключиться"
+                Height="42"
+                Margin="0,25,0,0"
+                HorizontalAlignment="Stretch"/>
+
+        <TextBlock x:Name="StatusText"
+                   Grid.Row="5"
+                   Text=""
+                   Foreground="Red"
+                   TextWrapping="Wrap"
+                   HorizontalAlignment="Center"
+                   VerticalAlignment="Center"/>
+    </Grid>
+</Window>

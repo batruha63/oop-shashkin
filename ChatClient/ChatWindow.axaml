@@ -1,0 +1,101 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:local="using:ChatClient"
+        x:Class="ChatClient.ChatWindow"
+        Title="Групповой чат"
+        Width="850"
+        Height="600"
+        MinWidth="650"
+        MinHeight="450"
+        WindowStartupLocation="CenterScreen">
+
+    <Grid RowDefinitions="Auto,*,Auto,Auto"
+          ColumnDefinitions="*,220"
+          Margin="15">
+
+        <TextBlock Grid.Row="0"
+                   Grid.ColumnSpan="2"
+                   Text="Групповой чат"
+                   FontSize="24"
+                   FontWeight="Bold"
+                   Margin="0,0,0,12"/>
+
+        <Border Grid.Row="1"
+                Grid.Column="0"
+                BorderBrush="Gray"
+                BorderThickness="1"
+                CornerRadius="6"
+                Padding="10"
+                Margin="0,0,10,0">
+            <ListBox x:Name="MessagesList"
+                     ScrollViewer.HorizontalScrollBarVisibility="Disabled">
+                <ListBox.ItemTemplate>
+                    <DataTemplate x:DataType="local:ChatDisplayItem">
+                        <Border Background="{Binding CardBackground}"
+                                BorderBrush="{Binding CardBorderBrush}"
+                                BorderThickness="{Binding CardBorderThickness}"
+                                CornerRadius="6"
+                                Padding="8,6"
+                                Margin="0,2">
+                            <TextBlock Text="{Binding Text}"
+                                       FontWeight="{Binding TextFontWeight}"
+                                       Foreground="{Binding TextForeground}"
+                                       TextWrapping="Wrap"/>
+                        </Border>
+                    </DataTemplate>
+                </ListBox.ItemTemplate>
+            </ListBox>
+        </Border>
+
+        <Border Grid.Row="1"
+                Grid.Column="1"
+                BorderBrush="Gray"
+                BorderThickness="1"
+                CornerRadius="6"
+                Padding="10">
+            <StackPanel Spacing="10">
+                <TextBlock Text="Пользователи онлайн"
+                           FontWeight="Bold"
+                           FontSize="16"/>
+                <ListBox x:Name="UsersList"/>
+            </StackPanel>
+        </Border>
+
+        <TextBlock x:Name="SelectedRecipientLabel"
+                   Grid.Row="2"
+                   Grid.Column="0"
+                   Grid.ColumnSpan="2"
+                   Text="Адресат личного сообщения: не выбран (нажмите на пользователя справа)"
+                   FontSize="12"
+                   Foreground="#666666"
+                   Margin="0,8,0,0"/>
+
+        <Grid Grid.Row="3"
+              Grid.Column="0"
+              Grid.ColumnSpan="2"
+              ColumnDefinitions="*,Auto,Auto"
+              Margin="0,8,0,0">
+
+            <TextBox x:Name="MessageInput"
+                     Grid.Column="0"
+                     Watermark="Введите сообщение..."
+                     Height="42"
+                     VerticalContentAlignment="Center"/>
+
+            <Button x:Name="SendButton"
+                    Grid.Column="1"
+                    Content="Отправить"
+                    Height="42"
+                    Margin="10,0,0,0"
+                    Padding="18,0"/>
+
+            <Button x:Name="PrivateButton"
+                    Grid.Column="2"
+                    Content="Личное"
+                    Height="42"
+                    Margin="8,0,0,0"
+                    Padding="18,0"/>
+
+        </Grid>
+    </Grid>
+</Window>
